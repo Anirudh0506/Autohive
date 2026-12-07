@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    show-sql: false
+autohive:
+  jwt:
+    secret: test-only-secret-0123456789-0123456789-0123456789
+  passwords:
+    bcrypt-strength: 4
+  redis:
+    enabled: false
+  rate-limit:
+    auth-per-minute: 1000
+  storage:
+    access-key: test
+    secret-key: test
+  bootstrap:
+    admin-email: admin@test.autohive.local
+    admin-phone: "+919999900001"
+    admin-password: Admin-Test-1234

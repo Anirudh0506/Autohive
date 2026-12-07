@@ -1,0 +1,58 @@
+import { lazy, Suspense } from 'react'
+import { createBrowserRouter, type RouteObject } from 'react-router-dom'
+import { PageSpinner } from '@/components/ui/Spinner'
+import ComingSoonPage from '@/features/home/ComingSoonPage'
+import HomePage from '@/features/home/HomePage'
+import NotFoundPage from '@/features/home/NotFoundPage'
+import PublicLayout from '@/layouts/PublicLayout'
+import { GuestOnly, RequireAuth } from './guards'
+
+const LoginPage = lazy(() => import('@/features/authentication/pages/LoginPage'))
+const RegisterPage = lazy(() => import('@/features/authentication/pages/RegisterPage'))
+const VerifyEmailPage = lazy(() => import('@/features/authentication/pages/VerifyEmailPage'))
+const ForgotPasswordPage = lazy(() => import('@/features/authentication/pages/ForgotPasswordPage'))
+const ResetPasswordPage = lazy(() => import('@/features/authentication/pages/ResetPasswordPage'))
+const ProfilePage = lazy(() => import('@/features/profile/pages/ProfilePage'))
+
+const soon = (title: string, milestone: string, description: string) => (
+  <ComingSoonPage title={title} milestone={milestone} description={description} />
+)
+
+export const routes: RouteObject[] = [
+  {
+    element: (
+      <Suspense fallback={<PageSpinner />}>
+        <PublicLayout />
+      </Suspense>
+    ),
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'buy', element: soon('Buy pre-owned cars', 'Milestone 2', 'Search and filter verified and seller-listed cars. Coming in the next milestone.') },
+      { path: 'sell', element: soon('Sell your car', 'Milestone 3', 'A guided listing flow with a seller dashboard. Not built yet.') },
+      { path: 'rent', element: soon('Rent a car', 'Milestone 4', 'Self-drive rentals with real-time availability. Not built yet.') },
+      { path: 'terms', element: soon('Terms of use', 'Milestone 8', 'Legal copy requires review before publication.') },
+      { path: 'privacy', element: soon('Privacy policy', 'Milestone 8', 'Legal copy requires review before publication.') },
+      { path: 'support', element: soon('Support', 'Milestone 5', 'Contact and complaint handling will be added with notifications.') },
+      { path: 'verify-email', element: <VerifyEmailPage /> },
+      { path: 'forgot-password', element: <ForgotPasswordPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
+      {
+        element: <GuestOnly />,
+        children: [
+          { path: 'login', element: <LoginPage /> },
+          { path: 'register', element: <RegisterPage /> },
+        ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: 'account', element: <ProfilePage /> },
+          { path: 'account/profile', element: <ProfilePage /> },
+        ],
+      },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]
+
+export const createRouter = () => createBrowserRouter(routes)

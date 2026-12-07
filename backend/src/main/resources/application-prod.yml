@@ -1,0 +1,17 @@
+server:
+  forward-headers-strategy: framework
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: ${OPENAPI_ENABLED:false}
+autohive:
+  refresh:
+    cookie-secure: true
+  mail:
+    mode: smtp
+  sms:
+    # No production SMS adapter exists yet. Startup fails fast until one is implemented (no silent simulation in prod).
+    mode: provider
+  storage:
+    path-style: false

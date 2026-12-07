@@ -1,0 +1,7 @@
+package com.autohive.auth.dto;
+
+import com.autohive.common.validation.StrongPassword;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record ResetPasswordRequest(@NotBlank @Size(max = 200) String token, @NotBlank @StrongPassword String newPassword) {}

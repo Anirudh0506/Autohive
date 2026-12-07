@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD:autohive_dev_password}
+autohive:
+  # DEV-ONLY placeholder. Prod startup rejects it.
+  jwt:
+    secret: ${JWT_SECRET:dev-only-insecure-secret-change-me-please-0123456789}
+  storage:
+    access-key: ${STORAGE_ACCESS_KEY:local-dev}
+    secret-key: ${STORAGE_SECRET_KEY:local-dev-secret}
+logging:
+  level:
+    com.autohive: DEBUG
