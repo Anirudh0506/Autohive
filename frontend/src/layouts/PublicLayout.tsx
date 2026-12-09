@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { useAuth } from '@/features/authentication/useAuth'
+import { CompareTray } from '@/features/listings/components/CompareTray'
 
 const NAV = [
   { to: '/buy', label: 'Buy' },
@@ -93,6 +94,7 @@ export default function PublicLayout() {
       <main id="main" className="flex-1">
         <Outlet />
       </main>
+      <CompareTray />
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-slate-600">
           <p>© {new Date().getFullYear()} AutoHive. Development build.</p>

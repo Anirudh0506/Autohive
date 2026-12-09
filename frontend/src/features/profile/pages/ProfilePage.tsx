@@ -21,7 +21,7 @@ export default function ProfilePage() {
   if (!user) return <PageSpinner />
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
+    <div className="max-w-3xl space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Your account</h1>
         <p className="mt-1 text-slate-600">Manage your profile, verification and security.</p>

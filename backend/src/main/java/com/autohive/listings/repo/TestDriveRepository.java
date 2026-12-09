@@ -12,6 +12,10 @@ public interface TestDriveRepository extends JpaRepository<TestDriveRequest, UUI
 
     List<TestDriveRequest> findByBuyerIdOrderByPreferredAtDesc(UUID buyerId);
 
+    long countByListingId(UUID listingId);
+
+    boolean existsByListingIdAndBuyerIdAndStatusIn(UUID listingId, UUID buyerId, java.util.Collection<TestDriveRequest.Status> statuses);
+
     @Query("select count(t) from TestDriveRequest t where t.status = 'REQUESTED' and t.listingId in (select l.id from SaleListing l where l.sellerId = :sellerId)")
     long countPendingForSeller(UUID sellerId);
 }

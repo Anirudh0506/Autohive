@@ -215,6 +215,6 @@ class ListingSearchIntegrationTest extends IntegrationTestBase {
         jdbc.update("update vehicle_images set author='Jane Photographer', license='CC BY-SA 4.0', license_url='https://creativecommons.org/licenses/by-sa/4.0/', "
                 + "source_url='https://commons.wikimedia.org/wiki/File:Test_" + vehicle + ".jpg', representative=true where vehicle_id = ? and position = 0", vehicle);
         mvc.perform(get("/api/v1/credits")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.data[?(@.author=='Jane Photographer')].license").value("CC BY-SA 4.0"));
+                .andExpect(jsonPath("$.data[?(@.author=='Jane Photographer')].license").value(org.hamcrest.Matchers.hasItem("CC BY-SA 4.0")));
     }
 }

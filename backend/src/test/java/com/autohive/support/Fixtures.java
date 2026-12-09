@@ -27,7 +27,9 @@ public final class Fixtures {
         UUID vehicle = UUID.randomUUID();
         UUID listing = UUID.randomUUID();
         UUID variant = variantId(jdbc, modelSlug, variantName);
-        String plate = "TS09TT" + SEQ.incrementAndGet();
+        java.util.concurrent.ThreadLocalRandom r = java.util.concurrent.ThreadLocalRandom.current();
+        String plate = "TS09" + (char) ('A' + r.nextInt(26)) + (char) ('A' + r.nextInt(26)) + String.format("%04d", r.nextInt(10000)) + "";
+        plate = plate.length() > 12 ? plate.substring(0, 12) : plate;
         jdbc.update("insert into vehicles (id, owner_id, variant_id, registration_number, registration_rto, manufacture_year, registration_year, "
                 + "km_driven, owners_count, colour) values (?,?,?,?,?,?,?,?,?,?)",
                 vehicle, sellerId, variant, plate, "TS09", year, year, km, owners, "White");

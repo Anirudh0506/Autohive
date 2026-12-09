@@ -14,6 +14,9 @@ public interface FavouriteRepository extends JpaRepository<Favourite, FavouriteI
     @Query("select f.id.listingId from Favourite f where f.id.userId = :userId")
     List<UUID> listingIdsOf(UUID userId);
 
+    @Query("select count(f) from Favourite f where f.id.listingId = :listingId")
+    long countForListing(UUID listingId);
+
     @Query("select count(f) from Favourite f where f.id.listingId in (select l.id from SaleListing l where l.sellerId = :sellerId)")
     long countReceivedBySeller(UUID sellerId);
 }

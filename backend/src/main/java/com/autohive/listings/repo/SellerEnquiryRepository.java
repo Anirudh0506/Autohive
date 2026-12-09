@@ -12,6 +12,10 @@ public interface SellerEnquiryRepository extends JpaRepository<SellerEnquiry, UU
 
     List<SellerEnquiry> findByBuyerIdOrderByCreatedAtDesc(UUID buyerId);
 
+    long countByListingId(UUID listingId);
+
+    long countByListingIdAndBuyerIdAndCreatedAtAfter(UUID listingId, UUID buyerId, java.time.Instant after);
+
     @Query("select count(e) from SellerEnquiry e where e.status = 'NEW' and e.listingId in (select l.id from SaleListing l where l.sellerId = :sellerId)")
     long countNewForSeller(UUID sellerId);
 }
