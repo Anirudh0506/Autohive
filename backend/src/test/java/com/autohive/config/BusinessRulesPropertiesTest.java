@@ -43,6 +43,7 @@ class BusinessRulesPropertiesTest extends IntegrationTestBase {
                 BigDecimal.valueOf(18),
                 BigDecimal.valueOf(10),
                 10,
+                120,
                 List.of(
                         new BusinessRulesProperties.CancellationTier(0, BigDecimal.ZERO),
                         new BusinessRulesProperties.CancellationTier(72, BigDecimal.valueOf(100)),

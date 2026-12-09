@@ -46,4 +46,32 @@ public final class Fixtures {
                 publishedAt == null ? null : java.sql.Timestamp.from(publishedAt), featured);
         return listing;
     }
+
+    public record Rental(UUID listingId, UUID pickupId, UUID dropId, UUID vehicleId) {}
+
+    /** An ACTIVE rental listing with two locations. Daily 2000, hourly 150, deposit 5000, 250 km/day. */
+    public static Rental rental(JdbcTemplate jdbc, UUID partnerId, String city, String mode) {
+        return rental(jdbc, partnerId, city, mode, "ACTIVE");
+    }
+
+    public static Rental rental(JdbcTemplate jdbc, UUID partnerId, String city, String mode, String status) {
+        java.util.concurrent.ThreadLocalRandom r = java.util.concurrent.ThreadLocalRandom.current();
+        UUID vehicle = UUID.randomUUID();
+        UUID listing = UUID.randomUUID();
+        UUID pickup = UUID.randomUUID();
+        UUID drop = UUID.randomUUID();
+        String plate = "KA01" + (char) ('A' + r.nextInt(26)) + (char) ('A' + r.nextInt(26)) + String.format("%04d", r.nextInt(10000));
+        jdbc.update("insert into vehicles (id, owner_id, variant_id, registration_number, registration_rto, manufacture_year, registration_year, km_driven, owners_count, colour) values (?,?,?,?,?,?,?,?,?,?)",
+                vehicle, partnerId, variantId(jdbc, "swift", "ZXi AMT Petrol"), plate, "KA01", 2022, 2022, 15000, 1, "White");
+        for (int i = 0; i < 3; i++) {
+            jdbc.update("insert into vehicle_images (vehicle_id, url, thumb_url, kind, position, is_cover) values (?,?,?,?,?,?)",
+                    vehicle, "https://img.test/" + vehicle + "/" + i + ".jpg", "https://img.test/" + vehicle + "/" + i + "-t.jpg", "EXTERIOR", i, i == 0);
+        }
+        jdbc.update("insert into rental_listings (id, vehicle_id, partner_id, title, city, hourly_price, daily_price, weekly_discount_pct, security_deposit, "
+                + "km_allowance_per_day, excess_km_rate, booking_mode, status) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                listing, vehicle, partnerId, "Test Swift", city, 150, 2000, 10, 5000, 250, 9, mode, status);
+        jdbc.update("insert into rental_locations (id, rental_listing_id, name, address, city, is_pickup, is_dropoff) values (?,?,?,?,?,?,?)", pickup, listing, "Pickup Point", "Main Rd", city, true, true);
+        jdbc.update("insert into rental_locations (id, rental_listing_id, name, address, city, is_pickup, is_dropoff) values (?,?,?,?,?,?,?)", drop, listing, "Drop Point", "Side Rd", city, false, true);
+        return new Rental(listing, pickup, drop, vehicle);
+    }
 }

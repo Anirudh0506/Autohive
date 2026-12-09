@@ -25,6 +25,15 @@ const SellWizardPage = lazy(() => import('@/features/sell/SellWizardPage'))
 const SellerDashboardPage = lazy(() => import('@/features/sell/SellerDashboardPage'))
 const AdminListingsPage = lazy(() => import('@/features/admin/AdminListingsPage'))
 const AdminListingDetailPage = lazy(() => import('@/features/admin/AdminListingDetailPage'))
+const AdminRentalsPage = lazy(() => import('@/features/admin/AdminRentalsPage'))
+const RentPage = lazy(() => import('@/features/rentals/pages/RentPage'))
+const RentDetailPage = lazy(() => import('@/features/rentals/pages/RentDetailPage'))
+const CheckoutPage = lazy(() => import('@/features/bookings/pages/CheckoutPage'))
+const BookingsPage = lazy(() => import('@/features/bookings/pages/BookingsPage'))
+const BookingDetailPage = lazy(() => import('@/features/bookings/pages/BookingDetailPage'))
+const ReceiptPage = lazy(() => import('@/features/bookings/pages/BookingDetailPage').then((m) => ({ default: m.ReceiptPage })))
+const PartnerDashboardPage = lazy(() => import('@/features/partner/pages/PartnerDashboardPage'))
+const RentalFormPage = lazy(() => import('@/features/partner/pages/RentalFormPage'))
 
 const soon = (title: string, milestone: string, description: string) => (
   <ComingSoonPage title={title} milestone={milestone} description={description} />
@@ -44,7 +53,8 @@ export const routes: RouteObject[] = [
       { path: 'compare', element: <ComparePage /> },
       { path: 'credits', element: <CreditsPage /> },
       { path: 'sell', element: <SellLandingPage /> },
-      { path: 'rent', element: soon('Rent a car', 'Milestone 4', 'Self-drive rentals with real-time availability. Not built yet.') },
+      { path: 'rent', element: <RentPage /> },
+      { path: 'rent/:id', element: <RentDetailPage /> },
       { path: 'terms', element: soon('Terms of use', 'Milestone 8', 'Legal copy requires review before publication.') },
       { path: 'privacy', element: soon('Privacy policy', 'Milestone 8', 'Legal copy requires review before publication.') },
       { path: 'support', element: soon('Support', 'Milestone 5', 'Contact and complaint handling will be added with notifications.') },
@@ -68,14 +78,18 @@ export const routes: RouteObject[] = [
               { path: 'account/profile', element: <ProfilePage /> },
               { path: 'account/wishlist', element: <WishlistPage /> },
               { path: 'account/enquiries', element: <ActivityPage /> },
-              { path: 'account/bookings', element: soon('My bookings', 'Milestone 4', 'Rental bookings are not built yet.') },
+              { path: 'account/bookings', element: <BookingsPage /> },
+              { path: 'account/bookings/:id', element: <BookingDetailPage /> },
+              { path: 'account/bookings/:id/receipt', element: <ReceiptPage /> },
+              { element: <RequireRole roles={['RENTAL_PARTNER']} />, children: [{ path: 'partner', element: <PartnerDashboardPage /> }, { path: 'partner/rentals/new', element: <RentalFormPage /> }, { path: 'partner/rentals/:id', element: <RentalFormPage /> }] },
               { element: <RequireRole roles={['SELLER', 'DEALER']} />, children: [{ path: 'seller', element: <SellerDashboardPage /> }] },
             ],
           },
+          { path: 'checkout/:id', element: <CheckoutPage /> },
           { element: <RequireRole roles={['SELLER', 'DEALER']} />, children: [{ path: 'sell/new', element: <SellWizardPage /> }, { path: 'sell/:id/edit', element: <SellWizardPage /> }] },
           {
             element: <RequireRole roles={['ADMIN']} />,
-            children: [{ path: 'admin/listings', element: <AdminListingsPage /> }, { path: 'admin/listings/:id', element: <AdminListingDetailPage /> }],
+            children: [{ path: 'admin/listings', element: <AdminListingsPage /> }, { path: 'admin/listings/:id', element: <AdminListingDetailPage /> }, { path: 'admin/rentals', element: <AdminRentalsPage /> }],
           },
         ],
       },

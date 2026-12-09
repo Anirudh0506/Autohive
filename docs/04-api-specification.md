@@ -117,3 +117,12 @@ Planned: users (list, suspend, grant/revoke role) · partners/dealers (approve/r
   ]
 }
 ```
+
+## Milestone 4 additions (implemented)
+Public: `GET /api/v1/rentals`, `GET /rentals/{id}`, `GET /rentals/{id}/availability`, `POST /rentals/{id}/quote`.
+Renter: `POST /bookings`, `GET /bookings`, `GET /bookings/{id}`, `PUT /bookings/{id}/driver`,
+`POST /bookings/{id}/licence/upload-url|confirm`, `POST /bookings/{id}/accept-terms`,
+`GET /bookings/{id}/cancellation-preview`, `POST /bookings/{id}/cancel`, `GET /bookings/{id}/receipt`.
+Payments: `GET /payments/config`, `POST /payments/initiate`, `POST /payments/{id}/verify`, `POST /payments/{id}/dev/simulate` (dev gateway only).
+Partner: `/partner/dashboard`, `/partner/rentals` (images, documents, blackouts), `/partner/bookings` (approve, reject, cancel, handover, return, licence).
+Admin: `/admin/rentals` (document URL, approve, reject).

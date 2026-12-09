@@ -8,6 +8,8 @@ autohive:
     bcrypt-strength: 4
   redis:
     enabled: false
+  scheduling:
+    enabled: false
   rate-limit:
     auth-per-minute: 1000
   storage:

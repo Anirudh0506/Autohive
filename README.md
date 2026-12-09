@@ -2,8 +2,8 @@
 
 Automotive marketplace for India: buy pre-owned cars, sell your car, rent self-drive cars. One account for all three.
 
-**Status: Milestones 0 and 1 complete** (repository, tooling, authentication, user management). Buy, sell and rent
-features arrive in later milestones. See [docs/06-roadmap.md](docs/06-roadmap.md).
+**Status: Milestones 0 to 4 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools).
+Notifications, reviews, webhooks and a live payment gateway come in Milestone 5. See [docs/06-roadmap.md](docs/06-roadmap.md).
 
 | Area | Choice |
 |---|---|
@@ -11,6 +11,19 @@ features arrive in later milestones. See [docs/06-roadmap.md](docs/06-roadmap.md
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS 4, React Router, TanStack Query, Zustand, React Hook Form, Zod |
 | Local infra | Docker or Podman Compose: PostgreSQL, Redis, S3Mock (S3-compatible), Mailpit (email sink), optional Kafka |
 | Docs | [docs/](docs/): PRD, architecture, database, API, frontend, roadmap, [business rules](docs/business-rules.md) |
+
+## What works in Milestones 2 to 4
+- **Buy:** catalogue, filtered search with URL state, car pages with a Trust Profile (every fact is Verified, Seller-provided
+  or Unavailable; no demo fact is ever shown as Verified), wishlist, compare (up to 3), enquiries, test-drive requests.
+- **Sell:** 8-step listing wizard with photos, seller dashboard, admin moderation (approve or reject with reason).
+- **Rent:** availability-aware search, price breakdown computed by the server (GST, platform fee, refundable deposit),
+  checkout, 10-minute hold, driver details, licence photo (private bucket, licence number encrypted with AES-GCM),
+  cancellation with tiered refunds, receipts, partner dashboard (cars, blackout dates, approve or reject, handover and
+  return), admin approval of rental listings.
+- **Double-booking protection:** every booking write locks the rental row, and a PostgreSQL exclusion constraint is the
+  final guard. A 50-thread race test passes.
+- Demo data (35 sale listings, 16 rentals) loads only in the `dev` profile, is labelled "Demo", and uses Wikimedia Commons
+  photos with attribution on `/credits`.
 
 ## What works in Milestone 1
 
@@ -32,7 +45,7 @@ features arrive in later milestones. See [docs/06-roadmap.md](docs/06-roadmap.md
 | SMS (OTP) | `LoggingOtpSender` prints the OTP to the backend log as `[DEV-SIMULATED SMS, not sent]` | No adapter yet. With `SMS_MODE=provider` the app refuses to start rather than pretend. |
 | Email | SMTP to Mailpit in Docker (http://localhost:8025). Without Docker, `MAIL_MODE=log` writes to the log. | SMTP / SES (`MAIL_MODE=smtp`) |
 | Object storage | S3Mock locally. It does **not** enforce credentials or bucket policies. | AWS S3 |
-| Payments | Not implemented yet (Milestone 5). Will ship with a labelled development adapter and a Razorpay-ready interface. | |
+| Payments | `DevPaymentGateway` (`gateway: DEV_SIMULATED`, HMAC-signed, labelled in the UI). The server re-verifies every payment and takes the amount from the booking. No real money moves. | Razorpay adapter (Milestone 5) |
 
 ## Run with Docker (everything)
 
@@ -124,5 +137,7 @@ docker-compose.yml  .env.example  .github/workflows/ci.yml
 
 ## Known gaps (planned)
 
-Catalogue, search, listings, rentals, payments, notifications, admin UI, AI features, Kafka consumers, production SMS and
-payment adapters, deployment docs. Terms and privacy pages are placeholders pending legal review.
+Booking extensions, notifications, reviews, payment webhooks, Razorpay adapter, AI features, Kafka consumers (Kafka is
+provisioned but unused), production SMS adapter, deployment docs. Demo photos are hot-linked from Wikimedia Commons.
+Refund tiers, GST and fee rates are development assumptions pending business and legal review.
+New env vars: `DATA_ENCRYPTION_KEY`, `autohive.payments.gateway`, `autohive.scheduling.enabled`. Terms and privacy pages are placeholders pending legal review.

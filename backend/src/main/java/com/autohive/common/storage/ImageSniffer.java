@@ -14,6 +14,10 @@ public final class ImageSniffer {
         return b.length >= 12 && b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F' && b[8] == 'W' && b[9] == 'E' && b[10] == 'B' && b[11] == 'P';
     }
 
+    public static boolean looksLikePdf(byte[] b) {
+        return b.length >= 5 && b[0] == '%' && b[1] == 'P' && b[2] == 'D' && b[3] == 'F' && b[4] == '-';
+    }
+
     public static String extensionFor(String contentType) {
         return switch (contentType) {
             case "image/png" -> "png";

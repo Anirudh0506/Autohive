@@ -28,6 +28,7 @@ public record BusinessRulesProperties(@Valid @DefaultValue Rental rental, @Valid
             @DecimalMin("0") @DecimalMax("100") @DefaultValue("18") BigDecimal gstRatePercent,
             @DecimalMin("0") @DecimalMax("100") @DefaultValue("10") BigDecimal platformFeePercent,
             @Min(1) @Max(120) @DefaultValue("10") int bookingHoldMinutes,
+            @Min(5) @Max(1440) @DefaultValue("120") int approvalPaymentWindowMinutes,
             @NotEmpty @Valid List<CancellationTier> cancellationTiers) {
 
         public Rental {

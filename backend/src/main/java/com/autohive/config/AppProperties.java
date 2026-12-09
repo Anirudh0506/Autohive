@@ -23,7 +23,10 @@ public record AppProperties(
         @DefaultValue Redis redis,
         @DefaultValue Mail mail,
         @DefaultValue Sms sms,
-        @DefaultValue Bootstrap bootstrap) {
+        @DefaultValue Bootstrap bootstrap,
+        @DefaultValue Crypto crypto,
+        @DefaultValue Scheduling scheduling,
+        @DefaultValue Payments payments) {
 
     public record Cors(@DefaultValue("http://localhost:5173") List<String> allowedOrigins) {}
 
@@ -52,6 +55,12 @@ public record AppProperties(
     public record Redis(@DefaultValue("true") boolean enabled) {}
 
     public record Mail(@DefaultValue("log") String mode, @DefaultValue("no-reply@autohive.local") String from) {}
+
+    public record Crypto(String dataKey) {}
+
+    public record Scheduling(@DefaultValue("true") boolean enabled) {}
+
+    public record Payments(@DefaultValue("dev") String gateway) {}
 
     public record Sms(@DefaultValue("log") String mode) {}
 

@@ -41,6 +41,9 @@ class OtpServiceTest {
                 null,
                 null,
                 null,
+                null,
+                null,
+                null,
                 null);
         service = new OtpService(
                 new InMemoryOtpStore(clock), (phone, code, purpose) -> sent.add(code), new InMemoryRateLimiter(clock), props);
