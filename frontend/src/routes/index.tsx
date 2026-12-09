@@ -13,6 +13,9 @@ const VerifyEmailPage = lazy(() => import('@/features/authentication/pages/Verif
 const ForgotPasswordPage = lazy(() => import('@/features/authentication/pages/ForgotPasswordPage'))
 const ResetPasswordPage = lazy(() => import('@/features/authentication/pages/ResetPasswordPage'))
 const ProfilePage = lazy(() => import('@/features/profile/pages/ProfilePage'))
+const BuyPage = lazy(() => import('@/features/listings/pages/BuyPage'))
+const CarDetailPage = lazy(() => import('@/features/listings/pages/CarDetailPage'))
+const CreditsPage = lazy(() => import('@/features/listings/pages/CreditsPage'))
 
 const soon = (title: string, milestone: string, description: string) => (
   <ComingSoonPage title={title} milestone={milestone} description={description} />
@@ -27,7 +30,9 @@ export const routes: RouteObject[] = [
     ),
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'buy', element: soon('Buy pre-owned cars', 'Milestone 2', 'Search and filter verified and seller-listed cars. Coming in the next milestone.') },
+      { path: 'buy', element: <BuyPage /> },
+      { path: 'cars/:id', element: <CarDetailPage /> },
+      { path: 'credits', element: <CreditsPage /> },
       { path: 'sell', element: soon('Sell your car', 'Milestone 3', 'A guided listing flow with a seller dashboard. Not built yet.') },
       { path: 'rent', element: soon('Rent a car', 'Milestone 4', 'Self-drive rentals with real-time availability. Not built yet.') },
       { path: 'terms', element: soon('Terms of use', 'Milestone 8', 'Legal copy requires review before publication.') },

@@ -100,6 +100,7 @@ export default function PublicLayout() {
             <Link to="/terms" className="hover:underline">Terms</Link>
             <Link to="/privacy" className="hover:underline">Privacy</Link>
             <Link to="/support" className="hover:underline">Support</Link>
+            <Link to="/credits" className="hover:underline">Photo credits</Link>
           </nav>
         </div>
       </footer>

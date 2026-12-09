@@ -1,6 +1,10 @@
 spring:
   datasource:
     password: ${DB_PASSWORD:autohive_dev_password}
+  flyway:
+    # Demo data (clearly flagged is_demo) is only loaded in dev. out-of-order lets new schema migrations apply after it.
+    locations: classpath:db/migration,classpath:db/demo
+    out-of-order: true
 autohive:
   # DEV-ONLY placeholder. Prod startup rejects it.
   jwt:

@@ -63,6 +63,7 @@ public abstract class IntegrationTestBase {
 
     @Autowired protected MockMvc mvc;
     @Autowired protected ObjectMapper json;
+    @Autowired protected org.springframework.jdbc.core.JdbcTemplate jdbc;
     @MockitoBean protected StorageService storage;
 
     /** A registered, logged-in user for tests. */

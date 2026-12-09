@@ -49,7 +49,11 @@ public class SecurityConfig {
                         .authenticated()
                         .requestMatchers("/api/v1/auth/**")
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/config/**")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/config/**", "/api/v1/home", "/api/v1/credits", "/api/v1/catalogue/**",
+                                "/api/v1/listings", "/api/v1/listings/*", "/api/v1/listings/*/similar", "/api/v1/listings/compare",
+                                "/api/v1/rentals", "/api/v1/rentals/**")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/rentals/*/quote")
                         .permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info")
                         .permitAll()
