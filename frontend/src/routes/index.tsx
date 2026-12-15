@@ -25,6 +25,7 @@ const SellWizardPage = lazy(() => import('@/features/sell/SellWizardPage'))
 const SellerDashboardPage = lazy(() => import('@/features/sell/SellerDashboardPage'))
 const AdminListingsPage = lazy(() => import('@/features/admin/AdminListingsPage'))
 const AdminListingDetailPage = lazy(() => import('@/features/admin/AdminListingDetailPage'))
+const AdminOverviewPage = lazy(() => import('@/features/admin/AdminOverviewPage'))
 const AdminRentalsPage = lazy(() => import('@/features/admin/AdminRentalsPage'))
 const RentPage = lazy(() => import('@/features/rentals/pages/RentPage'))
 const RentDetailPage = lazy(() => import('@/features/rentals/pages/RentDetailPage'))
@@ -89,7 +90,7 @@ export const routes: RouteObject[] = [
           { element: <RequireRole roles={['SELLER', 'DEALER']} />, children: [{ path: 'sell/new', element: <SellWizardPage /> }, { path: 'sell/:id/edit', element: <SellWizardPage /> }] },
           {
             element: <RequireRole roles={['ADMIN']} />,
-            children: [{ path: 'admin/listings', element: <AdminListingsPage /> }, { path: 'admin/listings/:id', element: <AdminListingDetailPage /> }, { path: 'admin/rentals', element: <AdminRentalsPage /> }],
+            children: [{ path: 'admin', element: <AdminOverviewPage /> }, { path: 'admin/listings', element: <AdminListingsPage /> }, { path: 'admin/listings/:id', element: <AdminListingDetailPage /> }, { path: 'admin/rentals', element: <AdminRentalsPage /> }],
           },
         ],
       },

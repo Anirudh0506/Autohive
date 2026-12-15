@@ -49,3 +49,7 @@ Builds clean; tests green; no TODO placeholders in shipped paths; no secrets com
 3. Razorpay test keys now or use the dev adapter first?
 4. Demo imagery: royalty-free stock links with attribution, or generated placeholders?
 5. Proceed to Milestone 0 and 1 next?
+
+
+## Status (updated)
+M0 to M6 are implemented (M6 scope delivered: admin overview only; dealer verification, fraud flags and audit-log viewer are not built). M7 (AI, recommendations) and the production part of M8 (deployment, monitoring) are not started. See `07-deployment.md`.

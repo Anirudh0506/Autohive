@@ -13,7 +13,7 @@ import org.springframework.test.context.TestPropertySource;
 class PaymentWebhookIntegrationTest extends RentalTestBase {
     private static final String SECRET = "whsec_test_value";
     private String event(String eventId, String orderId, long paise) {
-        return "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_" + eventId + "\",\"order_id\":\"" + orderId + "\",\"amount\":" + paise + "}}}}";
+        return "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_" + eventId + "_" + UUID.randomUUID().toString().substring(0, 8) + "\",\"order_id\":\"" + orderId + "\",\"amount\":" + paise + "}}}}";
     }
     private org.springframework.test.web.servlet.ResultActions send(String body, String signature, String eventId) throws Exception {
         return mvc.perform(post("/api/v1/payments/webhook/razorpay").contentType(MediaType.APPLICATION_JSON).content(body)

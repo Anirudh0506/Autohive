@@ -2,8 +2,9 @@
 
 Automotive marketplace for India: buy pre-owned cars, sell your car, rent self-drive cars. One account for all three.
 
-**Status: Milestones 0 to 5 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools,
-in-app notifications, reviews, signed payment webhook). Backend: 157 tests. Frontend: 104 tests. Browser-verified end to end. See [docs/06-roadmap.md](docs/06-roadmap.md).
+**Status: Milestones 0 to 6 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools,
+in-app notifications, reviews, signed payment webhook, admin overview). Backend: 159 tests. Frontend: 106 tests. Browser-verified end to end.
+AI features and production deployment are not done. See [deployment notes](docs/07-deployment.md) for the launch blockers. See [docs/06-roadmap.md](docs/06-roadmap.md).
 
 | Area | Choice |
 |---|---|
@@ -20,7 +21,8 @@ in-app notifications, reviews, signed payment webhook). Backend: 157 tests. Fron
 - **Honest data:** a Trust Profile marks every vehicle fact as Verified, Seller-provided or Unavailable. Demo content is labelled and loads only in the `dev` profile.
 - **Quality:** layered Spring Boot modules, Flyway migrations, Testcontainers-style integration tests, React Testing Library with MSW, GitHub Actions CI.
 
-## What works in Milestones 2 to 5
+## What works in Milestones 2 to 6
+- **Admin overview** (`/admin`): work waiting for review, users, listings, bookings, 14-day booking chart, and rental money (collected, refunded, net held, platform fees). Demo data is excluded and simulated money is flagged.
 - **Notifications:** in-app bell with unread count for booking requests, approvals, confirmations, cancellations, completed trips, listing decisions and reviews. Written in the same transaction as the change they describe.
 - **Reviews:** only the renter of a COMPLETED booking can review, once. The listing's average is kept up to date under the listing lock and shown on cards and car pages.
 - **Payment webhook:** `POST /api/v1/payments/webhook/razorpay` checks the HMAC signature, processes each event id once, and ignores amounts that do not match the booking. Rejects everything until `RAZORPAY_WEBHOOK_SECRET` is set.
@@ -64,6 +66,8 @@ in-app notifications, reviews, signed payment webhook). Backend: 157 tests. Fron
 | ![Rental detail](docs/screenshots/rent-detail.jpg) | ![Checkout](docs/screenshots/checkout.jpg) |
 | Partner dashboard | Admin verification queue |
 | ![Partner](docs/screenshots/partner-dashboard.jpg) | ![Admin](docs/screenshots/admin-rental-queue.jpg) |
+| Admin overview (simulated money is labelled) | |
+| ![Overview](docs/screenshots/admin-overview.jpg) | |
 
 ## Run with Docker (everything)
 

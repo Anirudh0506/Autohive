@@ -132,3 +132,6 @@ Notifications (auth): `GET /notifications?size=`, `GET /notifications/unread-cou
 Reviews: `GET /rentals/{id}/reviews` (public), `GET|POST /bookings/{id}/review` (renter of a COMPLETED booking, one per booking).
 Webhook: `POST /payments/webhook/razorpay` (public, HMAC signature in `X-Razorpay-Signature`, idempotent by `X-Razorpay-Event-Id`).
 `RentalSummary` now includes `ratingAvg` and `reviewCount`.
+
+## Milestone 6 additions (implemented)
+Admin: `GET /admin/overview` (counts, money flagged `simulated`, 14-day booking series; excludes demo data).

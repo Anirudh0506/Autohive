@@ -13,6 +13,7 @@ export default function AccountLayout() {
     { to: '/account/bookings', label: 'My bookings', Icon: CalendarCheck, show: true },
     { to: '/seller', label: 'Seller dashboard', Icon: Store, show: has('SELLER') || has('DEALER') },
     { to: '/partner', label: 'Rental partner', Icon: Warehouse, show: has('RENTAL_PARTNER') },
+    { to: '/admin', label: 'Admin: overview', Icon: LayoutDashboard, end: true, show: has('ADMIN') },
     { to: '/admin/listings', label: 'Admin: listings', Icon: ShieldCheck, show: has('ADMIN') },
     { to: '/admin/rentals', label: 'Admin: rentals', Icon: LayoutDashboard, show: has('ADMIN') },
   ].filter((i) => i.show)
