@@ -14,6 +14,9 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID> {
     @Query("select p from Payment p where p.id = :id")
     Optional<Payment> lockById(UUID id);
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Payment p where p.gatewayOrderId = :orderId")
+    Optional<Payment> lockByGatewayOrderId(String orderId);
     List<Payment> findByBookingIdOrderByCreatedAtDesc(UUID bookingId);
 
     Optional<Payment> findFirstByBookingIdAndStatusOrderByCreatedAtDesc(UUID bookingId, Payment.Status status);

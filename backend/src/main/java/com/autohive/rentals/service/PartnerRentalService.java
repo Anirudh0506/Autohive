@@ -4,6 +4,7 @@ import com.autohive.bookings.domain.BookingStatus;
 import com.autohive.bookings.repo.RentalBookingRepository;
 import com.autohive.common.api.ApiError.FieldIssue;
 import com.autohive.common.audit.AuditService;
+import com.autohive.notifications.service.NotificationService;
 import com.autohive.common.exception.AppException;
 import com.autohive.common.exception.ErrorCode;
 import com.autohive.common.security.CurrentUser;
@@ -79,11 +80,12 @@ public class PartnerRentalService {
     private final ListingMapper mapper;
     private final StorageService storage;
     private final AuditService audit;
+    private final NotificationService notifications;
     private final Clock clock;
 
     public PartnerRentalService(RentalListingRepository rentals, RentalLocationRepository locations, VehicleRepository vehicles, VehicleVariantRepository variants,
                                 VehicleImageRepository images, VehicleDocumentRepository documents, AvailabilityStore availability, RentalBookingRepository bookings,
-                                RentalQueryService queries, ListingMapper mapper, StorageService storage, AuditService audit, Clock clock) {
+                                RentalQueryService queries, ListingMapper mapper, StorageService storage, AuditService audit, NotificationService notifications, Clock clock) {
         this.rentals = rentals;
         this.locations = locations;
         this.vehicles = vehicles;
@@ -96,6 +98,7 @@ public class PartnerRentalService {
         this.mapper = mapper;
         this.storage = storage;
         this.audit = audit;
+        this.notifications = notifications;
         this.clock = clock;
     }
 
@@ -391,6 +394,7 @@ public class PartnerRentalService {
             d.setVerifiedAt(clock.instant());
         });
         audit.record("RENTAL_APPROVED", "RentalListing", id, Map.of("status", "PENDING_VERIFICATION"), Map.of("status", "ACTIVE"));
+        notifications.notify(l.getPartnerId(), "RENTAL_APPROVED", "Your car is live", l.getTitle() + " passed verification and can now be booked.", "/partner/rentals/" + id);
         return queries.summaries(List.of(l)).get(0);
     }
 
@@ -402,6 +406,7 @@ public class PartnerRentalService {
         l.setReviewedBy(CurrentUser.id());
         l.setReviewedAt(clock.instant());
         audit.record("RENTAL_REJECTED", "RentalListing", id, Map.of("status", "PENDING_VERIFICATION"), Map.of("status", "REJECTED", "reason", reason.trim()));
+        notifications.notify(l.getPartnerId(), "RENTAL_REJECTED", "Your listing needs changes", reason.trim(), "/partner/rentals/" + id);
         return queries.summaries(List.of(l)).get(0);
     }
 

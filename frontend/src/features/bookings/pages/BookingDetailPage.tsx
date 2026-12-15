@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { PageSpinner } from '@/components/ui/Spinner'
 import { bookingsApi } from '@/features/rentals/api'
+import { ReviewForm } from '@/features/reviews/ReviewForm'
 import { PriceBreakdown } from '@/features/rentals/components/PriceBreakdown'
 import { errorMessage } from '@/services/errors'
 import { toast } from '@/store/toastStore'
@@ -72,6 +73,7 @@ export default function BookingDetailPage() {
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card" aria-labelledby="price-h"><h2 id="price-h" className="mb-2 font-bold">Price</h2><PriceBreakdown quote={b.quote} totalLabel={b.paid ? 'Total paid' : 'Total to pay'} /></section>
       </div>
 
+      {b.status === 'COMPLETED' && <ReviewForm bookingId={b.id} rentalId={b.rental.id} />}
       <div className="mt-6 flex flex-wrap gap-3">
         {b.paid && <Link to={`/account/bookings/${b.id}/receipt`}><Button variant="secondary"><Receipt className="h-4 w-4" aria-hidden />View receipt</Button></Link>}
         {cancellable && b.status === 'CONFIRMED' && <Button variant="secondary" className="text-red-600" onClick={() => setCancelOpen(true)}>Cancel booking</Button>}

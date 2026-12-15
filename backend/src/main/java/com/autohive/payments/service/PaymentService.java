@@ -123,6 +123,30 @@ public class PaymentService {
         return view(p);
     }
 
+    /**
+     * Called by the provider webhook after its signature was verified. Covers the case where the customer paid but never returned to our site.
+     * The amount in the event must match the amount we stored. Idempotent: an already-succeeded payment is left alone.
+     */
+    @Transactional(noRollbackFor = AppException.class)
+    public boolean confirmFromWebhook(String orderId, String gatewayPaymentId, long amountPaise) {
+        Payment p = payments.lockByGatewayOrderId(orderId).orElse(null);
+        if (p == null || p.getStatus() != Payment.Status.CREATED) {
+            return false;
+        }
+        if (p.getAmount().movePointRight(2).longValueExact() != amountPaise) {
+            audit.recordAs(null, "PAYMENT_WEBHOOK_AMOUNT_MISMATCH", "Payment", p.getId(), Map.of("expected", p.getAmount().toPlainString(), "paise", amountPaise));
+            return false;
+        }
+        p.setGatewayPaymentId(gatewayPaymentId);
+        p.setStatus(Payment.Status.SUCCEEDED);
+        p.setVerifiedAt(clock.instant());
+        PaidOutcome outcome = lifecycle.confirmPaid(p.getBookingId());
+        audit.recordAs(null, "PAYMENT_CONFIRMED_BY_WEBHOOK", "Payment", p.getId(), Map.of("outcome", outcome.name()));
+        if (outcome == PaidOutcome.UNAVAILABLE) {
+            refund(p, p.getAmount(), Refund.Reason.EXPIRED_PAID);
+        }
+        return true;
+    }
     /** Development only: produces the checkout result a real gateway would have sent, then runs the normal verification. */
     @Transactional(noRollbackFor = AppException.class)
     public PaymentView simulate(UUID renterId, UUID paymentId) {

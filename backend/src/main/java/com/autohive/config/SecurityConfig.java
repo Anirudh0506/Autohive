@@ -53,7 +53,7 @@ public class SecurityConfig {
                                 "/api/v1/listings", "/api/v1/listings/*", "/api/v1/listings/*/similar", "/api/v1/listings/compare",
                                 "/api/v1/rentals", "/api/v1/rentals/**")
                         .permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/rentals/*/quote")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/rentals/*/quote", "/api/v1/payments/webhook/*")
                         .permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info")
                         .permitAll()

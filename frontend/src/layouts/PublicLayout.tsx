@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { useAuth } from '@/features/authentication/useAuth'
+import { NotificationBell } from '@/features/notifications/NotificationBell'
 import { CompareTray } from '@/features/listings/components/CompareTray'
 
 const NAV = [
@@ -54,6 +55,7 @@ export default function PublicLayout() {
           <div className="hidden items-center gap-3 md:flex">
             {status === 'loading' ? null : isAuthenticated && user ? (
               <>
+                <NotificationBell />
                 <Link to="/account" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-slate-100">
                   <UserIcon className="h-4 w-4" aria-hidden /> {user.fullName.split(' ')[0]}
                 </Link>

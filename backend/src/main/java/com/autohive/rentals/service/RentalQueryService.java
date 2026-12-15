@@ -231,7 +231,7 @@ public class RentalQueryService {
             ImageDto coverDto = cover == null ? null : listingMapper.image(cover);
             return new RentalSummary(r.getId(), r.getTitle(), model.getBrand().getName(), model.getName(), model.getBodyType(), var.getFuelType(), var.getTransmission(),
                     var.getSeats(), v.getManufactureYear(), r.getCity(), r.getDailyPrice(), r.getHourlyPrice(), r.getSecurityDeposit(), r.getKmAllowancePerDay(),
-                    r.getBookingMode(), r.isFeatured(), r.isDemo(), coverDto, partnerCard(partners.get(r.getPartnerId())));
+                    r.getBookingMode(), r.isFeatured(), r.isDemo(), coverDto, partnerCard(partners.get(r.getPartnerId())), r.getRatingAvg(), r.getReviewCount());
         }).toList();
     }
 

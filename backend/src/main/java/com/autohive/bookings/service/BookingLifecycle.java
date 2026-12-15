@@ -6,6 +6,7 @@ import com.autohive.bookings.repo.RentalBookingRepository;
 import com.autohive.common.exception.AppException;
 import com.autohive.rentals.repo.AvailabilityStore;
 import com.autohive.rentals.repo.RentalListingRepository;
+import com.autohive.notifications.service.NotificationService;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
@@ -22,12 +23,14 @@ public class BookingLifecycle {
     private final RentalBookingRepository bookings;
     private final RentalListingRepository rentals;
     private final AvailabilityStore availability;
+    private final NotificationService notifications;
     private final Clock clock;
 
-    public BookingLifecycle(RentalBookingRepository bookings, RentalListingRepository rentals, AvailabilityStore availability, Clock clock) {
+    public BookingLifecycle(RentalBookingRepository bookings, RentalListingRepository rentals, AvailabilityStore availability, NotificationService notifications, Clock clock) {
         this.bookings = bookings;
         this.rentals = rentals;
         this.availability = availability;
+        this.notifications = notifications;
         this.clock = clock;
     }
 
@@ -75,5 +78,8 @@ public class BookingLifecycle {
         b.setHoldExpiresAt(null);
         b.setConfirmedAt(now);
         bookings.saveAndFlush(b); // surfaces the exclusion constraint immediately if the checks above were somehow bypassed
+        var listing = rentals.findById(b.getRentalListingId()).orElseThrow();
+        notifications.notify(b.getRenterId(), "BOOKING_CONFIRMED", "Booking confirmed", "Your " + listing.getTitle() + " is booked. Reference " + b.getBookingRef() + ".", "/account/bookings/" + b.getId());
+        notifications.notify(listing.getPartnerId(), "BOOKING_CONFIRMED", "New confirmed booking", "Booking " + b.getBookingRef() + " for " + listing.getTitle() + " is paid and confirmed.", "/partner");
     }
 }

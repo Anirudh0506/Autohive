@@ -9,7 +9,7 @@ export const rentalSummary = (over: Partial<RentalSummary> = {}): RentalSummary 
   id: 'r1', title: 'Maruti Suzuki Swift ZXi AMT Petrol', brand: 'Maruti Suzuki', model: 'Swift', bodyType: 'HATCHBACK', fuel: 'PETROL', transmission: 'AUTOMATIC', seats: 5, year: 2022, city: 'Hyderabad',
   dailyPrice: 2000, hourlyPrice: 150, securityDeposit: 5000, kmAllowancePerDay: 250, bookingMode: 'INSTANT', featured: false, demo: true,
   cover: { id: 'i1', url: 'https://img/1.jpg', thumbUrl: 'https://img/1t.jpg', kind: 'EXTERIOR', representative: true, attribution: null },
-  partner: { id: 'p1', name: 'Zippy Drive Rentals (demo)', type: 'BUSINESS', demo: true }, ...over,
+  partner: { id: 'p1', name: 'Zippy Drive Rentals (demo)', type: 'BUSINESS', demo: true }, ratingAvg: null, reviewCount: 0, ...over,
 })
 
 export const rentalDetail = (over: Partial<RentalDetail> = {}): RentalDetail => ({

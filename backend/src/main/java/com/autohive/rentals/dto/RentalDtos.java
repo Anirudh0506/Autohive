@@ -32,7 +32,7 @@ public final class RentalDtos {
     public record RentalSummary(
             UUID id, String title, String brand, String model, BodyType bodyType, FuelType fuel, Transmission transmission, int seats, int year,
             String city, BigDecimal dailyPrice, BigDecimal hourlyPrice, BigDecimal securityDeposit, int kmAllowancePerDay, BookingMode bookingMode,
-            boolean featured, boolean demo, ImageDto cover, PartnerCard partner) {}
+            boolean featured, boolean demo, ImageDto cover, PartnerCard partner, BigDecimal ratingAvg, int reviewCount) {}
 
     public record CancellationTierDto(int minHoursBeforePickup, BigDecimal refundPercent) {}
 

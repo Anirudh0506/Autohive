@@ -22,6 +22,8 @@ export interface RentalSummary {
   demo: boolean
   cover: ImageDto | null
   partner: { id: string | null; name: string; type: 'INDIVIDUAL' | 'BUSINESS'; demo: boolean }
+  ratingAvg: number | null
+  reviewCount: number
 }
 
 export interface RentalDetail {

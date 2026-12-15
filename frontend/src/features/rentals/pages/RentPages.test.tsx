@@ -57,6 +57,7 @@ describe('RentDetailPage', () => {
     ...(extra as []),
     http.get('*/api/v1/rentals/r1', () => HttpResponse.json({ success: true, data: rentalDetail() })),
     http.get('*/api/v1/rentals/r1/availability', () => HttpResponse.json({ success: true, data: [{ from: '2030-02-01T00:00:00Z', to: '2030-02-03T00:00:00Z', reason: 'BOOKED' }] })),
+    http.get('*/api/v1/rentals/r1/reviews', () => HttpResponse.json({ success: true, data: { average: null, count: 0, items: [] } })),
     http.post('*/api/v1/rentals/r1/quote', () => HttpResponse.json({ success: true, data: quote() })),
   )
 

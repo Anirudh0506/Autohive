@@ -126,3 +126,9 @@ Renter: `POST /bookings`, `GET /bookings`, `GET /bookings/{id}`, `PUT /bookings/
 Payments: `GET /payments/config`, `POST /payments/initiate`, `POST /payments/{id}/verify`, `POST /payments/{id}/dev/simulate` (dev gateway only).
 Partner: `/partner/dashboard`, `/partner/rentals` (images, documents, blackouts), `/partner/bookings` (approve, reject, cancel, handover, return, licence).
 Admin: `/admin/rentals` (document URL, approve, reject).
+
+## Milestone 5 additions (implemented)
+Notifications (auth): `GET /notifications?size=`, `GET /notifications/unread-count`, `POST /notifications/{id}/read`, `POST /notifications/read-all`.
+Reviews: `GET /rentals/{id}/reviews` (public), `GET|POST /bookings/{id}/review` (renter of a COMPLETED booking, one per booking).
+Webhook: `POST /payments/webhook/razorpay` (public, HMAC signature in `X-Razorpay-Signature`, idempotent by `X-Razorpay-Event-Id`).
+`RentalSummary` now includes `ratingAvg` and `reviewCount`.

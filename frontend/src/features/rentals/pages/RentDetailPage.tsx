@@ -14,6 +14,7 @@ import { useAuthStore } from '@/store/authStore'
 import { defaultWindow, formatRange } from '@/utils/dates'
 import { FUEL_LABEL, formatRupees, TRANSMISSION_LABEL } from '@/utils/format'
 import { bookingsApi, rentalsApi } from '../api'
+import { ReviewsSection } from '@/features/reviews/ReviewsSection'
 import { PriceBreakdown } from '../components/PriceBreakdown'
 
 export default function RentDetailPage() {
@@ -123,6 +124,7 @@ export default function RentDetailPage() {
             ) : <p className="mt-2 text-sm text-slate-600">No bookings or blocked dates in the next 90 days.</p>}
           </section>
 
+          <ReviewsSection rentalId={id} />
           <section aria-label="Pickup points"><h2 className="text-xl font-bold">Pickup and drop-off points</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">{d.locations.map((l) => <li key={l.id} className="rounded-xl border border-slate-200 bg-white p-4"><p className="font-semibold">{l.name}</p><p className="text-sm text-slate-600">{l.address}</p><p className="mt-1 text-xs text-slate-500">{[l.pickup && 'Pickup', l.dropoff && 'Drop-off'].filter(Boolean).join(' and ')}</p></li>)}</ul></section>
         </div>

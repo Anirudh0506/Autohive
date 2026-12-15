@@ -2,8 +2,8 @@
 
 Automotive marketplace for India: buy pre-owned cars, sell your car, rent self-drive cars. One account for all three.
 
-**Status: Milestones 0 to 4 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools).
-Notifications, reviews, webhooks and a live payment gateway come in Milestone 5. See [docs/06-roadmap.md](docs/06-roadmap.md).
+**Status: Milestones 0 to 5 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools,
+in-app notifications, reviews, signed payment webhook). Backend: 157 tests. Frontend: 104 tests. Browser-verified end to end. See [docs/06-roadmap.md](docs/06-roadmap.md).
 
 | Area | Choice |
 |---|---|
@@ -12,7 +12,18 @@ Notifications, reviews, webhooks and a live payment gateway come in Milestone 5.
 | Local infra | Docker or Podman Compose: PostgreSQL, Redis, S3Mock (S3-compatible), Mailpit (email sink), optional Kafka |
 | Docs | [docs/](docs/): PRD, architecture, database, API, frontend, roadmap, [business rules](docs/business-rules.md) |
 
-## What works in Milestones 2 to 4
+## Engineering highlights
+- **No double bookings:** per-vehicle row lock plus a PostgreSQL exclusion constraint on the booking period, proven by a 50-thread race test.
+- **Server-side money:** price, GST, fee, deposit and refund tiers are computed on the server from configurable rules. The client never sends an amount.
+- **Payments behind a port:** `PaymentGateway` interface with a labelled development adapter and a Razorpay adapter. Every payment is verified by HMAC on the backend, and a signed, de-duplicated webhook covers customers who never return to the site.
+- **Privacy:** driving licence numbers are AES-GCM encrypted, photos go to a private bucket, host access is audited, reviews show first name and last initial only.
+- **Honest data:** a Trust Profile marks every vehicle fact as Verified, Seller-provided or Unavailable. Demo content is labelled and loads only in the `dev` profile.
+- **Quality:** layered Spring Boot modules, Flyway migrations, Testcontainers-style integration tests, React Testing Library with MSW, GitHub Actions CI.
+
+## What works in Milestones 2 to 5
+- **Notifications:** in-app bell with unread count for booking requests, approvals, confirmations, cancellations, completed trips, listing decisions and reviews. Written in the same transaction as the change they describe.
+- **Reviews:** only the renter of a COMPLETED booking can review, once. The listing's average is kept up to date under the listing lock and shown on cards and car pages.
+- **Payment webhook:** `POST /api/v1/payments/webhook/razorpay` checks the HMAC signature, processes each event id once, and ignores amounts that do not match the booking. Rejects everything until `RAZORPAY_WEBHOOK_SECRET` is set.
 - **Buy:** catalogue, filtered search with URL state, car pages with a Trust Profile (every fact is Verified, Seller-provided
   or Unavailable; no demo fact is ever shown as Verified), wishlist, compare (up to 3), enquiries, test-drive requests.
 - **Sell:** 8-step listing wizard with photos, seller dashboard, admin moderation (approve or reject with reason).
@@ -45,7 +56,7 @@ Notifications, reviews, webhooks and a live payment gateway come in Milestone 5.
 | SMS (OTP) | `LoggingOtpSender` prints the OTP to the backend log as `[DEV-SIMULATED SMS, not sent]` | No adapter yet. With `SMS_MODE=provider` the app refuses to start rather than pretend. |
 | Email | SMTP to Mailpit in Docker (http://localhost:8025). Without Docker, `MAIL_MODE=log` writes to the log. | SMTP / SES (`MAIL_MODE=smtp`) |
 | Object storage | S3Mock locally. It does **not** enforce credentials or bucket policies. | AWS S3 |
-| Payments | `DevPaymentGateway` (`gateway: DEV_SIMULATED`, HMAC-signed, labelled in the UI). The server re-verifies every payment and takes the amount from the booking. No real money moves. | Razorpay adapter (Milestone 5) |
+| Payments | `DevPaymentGateway` (`gateway: DEV_SIMULATED`, HMAC-signed, labelled in the UI). The server re-verifies every payment and takes the amount from the booking. No real money moves. | `RazorpayGateway` (`PAYMENTS_GATEWAY=razorpay` plus `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`). Signature logic is unit tested. **Not yet run against Razorpay's servers**, so try it with test-mode keys first. |
 
 ## Screenshots
 | Car page with live price | Checkout (simulated payment) |
@@ -147,7 +158,7 @@ docker-compose.yml  .env.example  .github/workflows/ci.yml
 
 ## Known gaps (planned)
 
-Booking extensions, notifications, reviews, payment webhooks, Razorpay adapter, AI features, Kafka consumers (Kafka is
+Booking extensions, email/SMS/push notification delivery, host replies to reviews, AI features, Kafka consumers (Kafka is
 provisioned but unused), production SMS adapter, deployment docs. Demo photos are hot-linked from Wikimedia Commons.
 Refund tiers, GST and fee rates are development assumptions pending business and legal review.
 New env vars: `DATA_ENCRYPTION_KEY`, `autohive.payments.gateway`, `autohive.scheduling.enabled`. Terms and privacy pages are placeholders pending legal review.

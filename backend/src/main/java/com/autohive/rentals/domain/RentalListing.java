@@ -94,6 +94,10 @@ public class RentalListing extends BaseEntity {
     @Column(name = "is_demo")
     private boolean demo;
 
+    @Column(name = "rating_avg")
+    private java.math.BigDecimal ratingAvg;
+    @Column(name = "review_count", nullable = false)
+    private int reviewCount;
     @Column(name = "deleted_at")
     private Instant deletedAt;
 }

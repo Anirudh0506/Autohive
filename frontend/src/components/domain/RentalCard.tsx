@@ -1,5 +1,6 @@
 import { Fuel, MapPin, Settings2, Users, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Stars } from '@/components/ui/Stars'
 import type { RentalSummary } from '@/types/rental'
 import { FUEL_LABEL, formatRupees, TRANSMISSION_LABEL } from '@/utils/format'
 
@@ -19,6 +20,7 @@ export function RentalCard({ rental: r, search }: { rental: RentalSummary; searc
         <div className="p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{r.year} · {r.seats} seats</p>
           <h3 className="mt-1.5 truncate text-lg font-bold text-navy-900">{r.brand} {r.model}</h3>
+          {r.reviewCount > 0 && r.ratingAvg != null && <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600"><Stars value={r.ratingAvg} className="h-3.5 w-3.5" /><span className="font-semibold">{r.ratingAvg.toFixed(1)}</span><span className="text-slate-400">({r.reviewCount})</span></p>}
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
             <li className="flex items-center gap-1.5"><Fuel className="h-4 w-4 text-slate-400" aria-hidden />{FUEL_LABEL[r.fuel]}</li>
             <li className="flex items-center gap-1.5"><Settings2 className="h-4 w-4 text-slate-400" aria-hidden />{TRANSMISSION_LABEL[r.transmission]}</li>

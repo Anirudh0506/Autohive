@@ -12,6 +12,7 @@ import com.autohive.bookings.dto.BookingDtos.RentalRef;
 import com.autohive.bookings.dto.BookingDtos.RenterInfo;
 import com.autohive.bookings.repo.RentalBookingRepository;
 import com.autohive.common.audit.AuditService;
+import com.autohive.notifications.service.NotificationService;
 import com.autohive.common.exception.AppException;
 import com.autohive.common.exception.ErrorCode;
 import com.autohive.common.security.FieldEncryptor;
@@ -80,12 +81,13 @@ public class BookingService {
     private final FieldEncryptor encryptor;
     private final AuditService audit;
     private final ObjectMapper json;
+    private final NotificationService notifications;
     private final Clock clock;
 
     public BookingService(RentalBookingRepository bookings, RentalListingRepository rentals, RentalLocationRepository locations, AvailabilityStore availability,
                           RentalPricing pricing, PaymentService payments, UserRepository users, VehicleImageRepository images, ListingMapper listingMapper,
                           RentalQueryService rentalQueries, BusinessRulesProperties rules, StorageService storage, FieldEncryptor encryptor, AuditService audit,
-                          ObjectMapper json, Clock clock) {
+                          ObjectMapper json, NotificationService notifications, Clock clock) {
         this.bookings = bookings;
         this.rentals = rentals;
         this.locations = locations;
@@ -101,8 +103,22 @@ public class BookingService {
         this.encryptor = encryptor;
         this.audit = audit;
         this.json = json;
+        this.notifications = notifications;
         this.clock = clock;
     }
+
+    private RentalListing listingOf(RentalBooking b) {
+        return rentals.findById(b.getRentalListingId()).orElseThrow();
+    }
+
+    private void tellRenter(RentalBooking b, String type, String title, String body) {
+        notifications.notify(b.getRenterId(), type, title, body, "/account/bookings/" + b.getId());
+    }
+
+    private void tellPartner(RentalBooking b, String type, String title, String body) {
+        notifications.notify(listingOf(b).getPartnerId(), type, title, body, "/partner");
+    }
+
 
     // ================================================================== renter
 
@@ -162,6 +178,9 @@ public class BookingService {
             throw unavailable(); // exclusion constraint: someone else holds these dates
         }
         audit.recordAs(renterId, "BOOKING_CREATED", "RentalBooking", b.getId(), Map.of("ref", b.getBookingRef(), "status", b.getStatus().name()));
+        if (b.getStatus() == BookingStatus.PENDING) {
+            tellPartner(b, "BOOKING_REQUESTED", "New booking request", "A renter asked for " + l.getTitle() + ". Approve or decline it from your dashboard.");
+        }
         return map(b, renterId, false);
     }
 
@@ -245,6 +264,9 @@ public class BookingService {
             b.setRefundAmount(p.refundAmount());
         }
         audit.recordAs(renterId, "BOOKING_CANCELLED_BY_RENTER", "RentalBooking", id, Map.of("refund", p.refundAmount().toPlainString()));
+        if (paid) {
+            tellPartner(b, "BOOKING_CANCELLED", "Booking cancelled by the renter", "Booking " + b.getBookingRef() + " was cancelled. The dates are free again.");
+        }
         return map(b, renterId, false);
     }
 
@@ -298,6 +320,7 @@ public class BookingService {
             throw unavailable();
         }
         audit.recordAs(partnerId, "BOOKING_APPROVED", "RentalBooking", id, null);
+        tellRenter(b, "BOOKING_APPROVED", "Your request was approved", "Complete your details and pay within " + rules.rental().approvalPaymentWindowMinutes() + " minutes to confirm the car.");
         return map(b, partnerId, true);
     }
 
@@ -311,6 +334,7 @@ public class BookingService {
         b.setCancelledAt(clock.instant());
         b.setCancelReason(blank(reason) == null ? "Declined by the host" : reason.trim());
         audit.recordAs(partnerId, "BOOKING_DECLINED", "RentalBooking", id, null);
+        tellRenter(b, "BOOKING_DECLINED", "Your request was declined", b.getCancelReason());
         return map(b, partnerId, true);
     }
 
@@ -336,6 +360,7 @@ public class BookingService {
             }
         }
         audit.recordAs(partnerId, "BOOKING_CANCELLED_BY_HOST", "RentalBooking", id, null);
+        tellRenter(b, "BOOKING_CANCELLED", "The host cancelled your booking", paid ? "You will get a full refund including the deposit." : "Nothing was charged.");
         return map(b, partnerId, true);
     }
 
@@ -368,6 +393,7 @@ public class BookingService {
         b.setOdometerEnd(odometer);
         b.setActualReturnAt(clock.instant());
         audit.recordAs(partnerId, "BOOKING_COMPLETED", "RentalBooking", id, Map.of("odometer", odometer));
+        tellRenter(b, "BOOKING_COMPLETED", "Rental completed", "Thanks for renting. Tell others how it went by leaving a review.");
         return map(b, partnerId, true);
     }
 
