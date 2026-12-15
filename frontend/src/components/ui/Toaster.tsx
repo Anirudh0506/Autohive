@@ -7,7 +7,7 @@ const COLORS = { success: 'bg-emerald-600', error: 'bg-red-600', info: 'bg-navy-
 export function Toaster() {
   const { toasts, dismiss } = useToastStore()
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4">
+    <div aria-live="polite" className="pointer-events-none fixed bottom-4 right-4 z-50 flex max-w-sm flex-col items-end gap-2">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div

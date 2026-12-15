@@ -16,7 +16,7 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** Per-client-IP limit on the unauthenticated auth endpoints (login, register, OTP, reset). */
+/** Per-client-IP limit on the unauthenticated auth endpoints (login, register, OTP, reset). Refresh and logout are exempt. */
 @Component
 public class RateLimitFilter extends OncePerRequestFilter {
 
@@ -34,7 +34,11 @@ public class RateLimitFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         return !props.rateLimit().enabled()
                 || !"POST".equals(request.getMethod())
-                || !request.getRequestURI().startsWith("/api/v1/auth/");
+                || !request.getRequestURI().startsWith("/api/v1/auth/")
+                // Refresh and logout need a valid token and run on every page load, so they must not share the
+                // brute-force bucket with login, register and OTP.
+                || request.getRequestURI().equals("/api/v1/auth/refresh")
+                || request.getRequestURI().equals("/api/v1/auth/logout");
     }
 
     @Override

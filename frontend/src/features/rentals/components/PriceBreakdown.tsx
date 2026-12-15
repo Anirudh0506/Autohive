@@ -11,7 +11,7 @@ function Row({ label, value, strong, muted }: { label: string; value: string; st
 }
 
 /** Full price, shown before anyone pays. The deposit is a separate, refundable line. */
-export function PriceBreakdown({ quote: q }: { quote: Quote }) {
+export function PriceBreakdown({ quote: q, totalLabel = 'Total to pay now' }: { quote: Quote; totalLabel?: string }) {
   const basis = q.pricingBasis === 'HOURLY' ? 'Hourly rate' : 'Daily rate'
   return (
     <dl aria-label="Price breakdown">
@@ -20,7 +20,7 @@ export function PriceBreakdown({ quote: q }: { quote: Quote }) {
       <Row label={`Platform fee (${q.platformFeePercent}%)`} value={formatRupees(q.platformFee)} />
       <Row label={`GST (${q.gstRatePercent}%)`} value={formatRupees(q.gstAmount)} />
       <Row label="Refundable security deposit" value={formatRupees(q.depositAmount)} />
-      <Row label="Total to pay now" value={formatRupees(q.totalAmount)} strong />
+      <Row label={totalLabel} value={formatRupees(q.totalAmount)} strong />
       <p className="mt-2 text-xs text-slate-500">Includes {q.kmAllowance.toLocaleString('en-IN')} km. Extra kilometres are charged at {formatRupees(q.excessKmRate)} per km. The deposit is returned after the rental if there are no deductions. Tax and fee rates are development assumptions.</p>
     </dl>
   )

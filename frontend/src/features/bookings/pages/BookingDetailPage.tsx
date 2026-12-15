@@ -69,7 +69,7 @@ export default function BookingDetailPage() {
           {b.driverName && <p className="mt-3 text-sm text-slate-600"><strong>Driver:</strong> {b.driverName}</p>}
           {b.odometerStart != null && <p className="mt-1 text-sm text-slate-600">Odometer at pickup: {b.odometerStart.toLocaleString('en-IN')} km{b.odometerEnd != null && `, at return: ${b.odometerEnd.toLocaleString('en-IN')} km`}</p>}
         </section>
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card" aria-labelledby="price-h"><h2 id="price-h" className="mb-2 font-bold">Price</h2><PriceBreakdown quote={b.quote} /></section>
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card" aria-labelledby="price-h"><h2 id="price-h" className="mb-2 font-bold">Price</h2><PriceBreakdown quote={b.quote} totalLabel={b.paid ? 'Total paid' : 'Total to pay'} /></section>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -111,7 +111,7 @@ export function ReceiptPage() {
         <dl className="mt-6 grid grid-cols-2 gap-4 text-sm"><div><dt className="text-slate-500">Booking</dt><dd className="font-semibold">{r.bookingRef}</dd></div><div><dt className="text-slate-500">Paid on</dt><dd className="font-semibold">{new Date(r.paidAt).toLocaleString('en-IN')}</dd></div>
           <div><dt className="text-slate-500">Renter</dt><dd className="font-semibold">{r.renterName}</dd></div><div><dt className="text-slate-500">Host</dt><dd className="font-semibold">{r.partnerName}</dd></div>
           <div className="col-span-2"><dt className="text-slate-500">Car and dates</dt><dd className="font-semibold">{r.rentalTitle}, {formatRange(r.startAt, r.endAt)}</dd></div></dl>
-        <div className="mt-6 border-t border-slate-200 pt-4"><PriceBreakdown quote={r.quote} /></div>
+        <div className="mt-6 border-t border-slate-200 pt-4"><PriceBreakdown quote={r.quote} totalLabel="Total paid" /></div>
         <p className="mt-4 text-sm"><strong>Amount paid:</strong> {formatRupees(r.amountPaid)} {r.refundAmount != null && <span className="text-slate-600">· Refunded: {formatRupees(r.refundAmount)}</span>}</p>
       </article>
     </div>

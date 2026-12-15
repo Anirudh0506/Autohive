@@ -47,6 +47,13 @@ Notifications, reviews, webhooks and a live payment gateway come in Milestone 5.
 | Object storage | S3Mock locally. It does **not** enforce credentials or bucket policies. | AWS S3 |
 | Payments | `DevPaymentGateway` (`gateway: DEV_SIMULATED`, HMAC-signed, labelled in the UI). The server re-verifies every payment and takes the amount from the booking. No real money moves. | Razorpay adapter (Milestone 5) |
 
+## Screenshots
+| Car page with live price | Checkout (simulated payment) |
+|---|---|
+| ![Rental detail](docs/screenshots/rent-detail.jpg) | ![Checkout](docs/screenshots/checkout.jpg) |
+| Partner dashboard | Admin verification queue |
+| ![Partner](docs/screenshots/partner-dashboard.jpg) | ![Admin](docs/screenshots/admin-rental-queue.jpg) |
+
 ## Run with Docker (everything)
 
 Prerequisites: Docker (or Podman with a compose provider).
@@ -93,6 +100,9 @@ npm run dev
 
 The `dev` profile supplies development defaults for the database password, JWT secret and storage keys. The `prod`
 profile refuses to start with a development JWT secret.
+
+**Troubleshooting:** if the site shows 502 after you rebuild only the backend, restart the frontend container
+(`docker compose --profile app restart frontend`). nginx resolves the backend address once at start-up.
 
 ## Tests
 

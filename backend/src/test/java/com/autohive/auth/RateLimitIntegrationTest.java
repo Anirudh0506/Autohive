@@ -23,4 +23,12 @@ class RateLimitIntegrationTest extends IntegrationTestBase {
                 .andExpect(header().string("Retry-After", "60"))
                 .andExpect(jsonPath("$.error.code").value("RATE_LIMITED"));
     }
+
+    @Test
+    void refreshIsNotCountedAgainstTheLoginBucket() throws Exception {
+        for (int i = 0; i < 8; i++) {
+            // No cookie: rejected as unauthenticated, but never rate limited.
+            mvc.perform(postJson("/api/v1/auth/refresh", Map.of())).andExpect(status().is(org.hamcrest.Matchers.not(429)));
+        }
+    }
 }
