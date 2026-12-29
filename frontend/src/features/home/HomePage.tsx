@@ -8,6 +8,8 @@ import { Select } from '@/components/ui/Select'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { RentalCard } from '@/components/domain/RentalCard'
 import { VehicleCard } from '@/components/domain/VehicleCard'
+import { useAuth } from '@/features/authentication/useAuth'
+import { insightsApi } from '@/features/insights/api'
 import { listingsApi } from '@/features/listings/api'
 import { ListingCardActions } from '@/features/listings/components/ListingCardActions'
 import { formatPrice } from '@/utils/format'
@@ -99,6 +101,8 @@ function SectionHead({ title, sub, to, cta = 'View all' }: { title: string; sub?
 export default function HomePage() {
   const q = useQuery({ queryKey: ['home'], queryFn: listingsApi.home, staleTime: 60_000 })
   const d = q.data
+  const { isAuthenticated } = useAuth()
+  const recs = useQuery({ queryKey: ['recommendations'], queryFn: () => insightsApi.recommendations(4), enabled: isAuthenticated, staleTime: 60_000 })
 
   return (
     <>
@@ -134,6 +138,15 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-20 px-4 py-16">
+        {recs.data?.personalised && recs.data.items.length > 0 && (
+          <section aria-labelledby="recs-h">
+            <SectionHead title="Recommended for you" sub={`Based on ${recs.data.basedOn}.`} to="/account/wishlist" />
+            <h2 id="recs-h" className="sr-only">Recommended cars</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {recs.data.items.slice(0, 4).map((l) => <VehicleCard key={l.id} listing={l} actions={<ListingCardActions listing={l} />} />)}
+            </div>
+          </section>
+        )}
         <section aria-labelledby="featured-h">
           <SectionHead title="Featured used cars" sub="Hand-picked listings with complete details." to="/buy" />
           <h2 id="featured-h" className="sr-only">Featured cars</h2>

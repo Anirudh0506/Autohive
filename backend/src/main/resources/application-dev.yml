@@ -6,6 +6,8 @@ spring:
     locations: classpath:db/migration,classpath:db/demo
     out-of-order: true
 autohive:
+  insights:
+    include-demo: true
   # DEV-ONLY placeholder. Prod startup rejects it.
   jwt:
     secret: ${JWT_SECRET:dev-only-insecure-secret-change-me-please-0123456789}

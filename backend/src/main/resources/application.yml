@@ -88,6 +88,9 @@ autohive:
     enabled: true
   scheduling:
     enabled: true
+  insights:
+    # Count demo listings in price hints. Dev only, and the response says so.
+    include-demo: ${INSIGHTS_INCLUDE_DEMO:false}
   payments:
     # dev = clearly labelled simulated gateway (no money moves). A Razorpay adapter plugs in here later.
     gateway: ${PAYMENTS_GATEWAY:dev}

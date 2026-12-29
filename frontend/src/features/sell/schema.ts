@@ -12,7 +12,7 @@ export const sellSchema = z
     modelId: z.string().min(1, 'Choose a model'),
     variantId: z.string().min(1, 'Choose a variant'),
     manufactureYear: z.coerce.number({ invalid_type_error: 'Choose the year' }).int().min(1990, 'Year must be 1990 or later').max(THIS_YEAR, 'Year cannot be in the future'),
-    registrationYear: z.coerce.number({ invalid_type_error: 'Choose the year' }).int().min(1990).max(THIS_YEAR, 'Year cannot be in the future'),
+    registrationYear: z.coerce.number({ invalid_type_error: 'Choose the year' }).int().min(1990, 'Choose the registration year').max(THIS_YEAR, 'Year cannot be in the future'),
     kmDriven: z.coerce.number({ invalid_type_error: 'Enter the kilometres driven' }).int().min(0, 'Cannot be negative').max(1_000_000, 'That looks too high'),
     colour: z.string().trim().max(40).optional(),
     ownersCount: z.coerce.number().int().min(1).max(9),

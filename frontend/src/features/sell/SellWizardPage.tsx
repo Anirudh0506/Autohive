@@ -11,6 +11,7 @@ import { PageSpinner } from '@/components/ui/Spinner'
 import { Select } from '@/components/ui/Select'
 import { listingsApi } from '@/features/listings/api'
 import { engagementApi as _unused, sellApi } from '@/features/engagement/api'
+import { PriceHintCard } from '@/features/insights/PriceHintCard'
 import { applyServerError } from '@/hooks/useFormError'
 import { errorMessage } from '@/services/errors'
 import { toast } from '@/store/toastStore'
@@ -206,6 +207,7 @@ export default function SellWizardPage() {
         {step === 4 && (
           <div className="space-y-4">
             <h2 className="text-xl font-bold">Price and location</h2>
+            <PriceHintCard modelId={review.modelId || undefined} year={Number(review.manufactureYear) || undefined} onUse={(p) => setValue('askingPrice', p as never, { shouldDirty: true, shouldValidate: true })} />
             <div className="grid gap-4 sm:grid-cols-2">
               <Input label="Expected selling price (₹)" type="number" inputMode="numeric" min={10000} placeholder="650000" hint={priceHint} error={errors.askingPrice?.message} {...register('askingPrice')} />
               <Select label="City" error={errors.city?.message} {...register('city')}><option value="">Select city</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</Select>

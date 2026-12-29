@@ -4,9 +4,9 @@
 
 Automotive marketplace for India: buy pre-owned cars, sell your car, rent self-drive cars. One account for all three.
 
-**Status: Milestones 0 to 6 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools,
-in-app notifications, reviews, signed payment webhook, admin overview). Backend: 159 tests. Frontend: 106 tests. Browser-verified end to end.
-AI features and production deployment are not done. See [deployment notes](docs/07-deployment.md) for the launch blockers. See [docs/06-roadmap.md](docs/06-roadmap.md).
+**Status: Milestones 0 to 7 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools,
+in-app notifications, reviews, signed payment webhook, admin overview). Backend: 164 tests. Frontend: 109 tests. Browser-verified end to end.
+No machine-learning model is used. Production deployment is not done. See [deployment notes](docs/07-deployment.md) for the launch blockers. See [docs/06-roadmap.md](docs/06-roadmap.md).
 
 | Area | Choice |
 |---|---|
@@ -23,7 +23,9 @@ AI features and production deployment are not done. See [deployment notes](docs/
 - **Honest data:** a Trust Profile marks every vehicle fact as Verified, Seller-provided or Unavailable. Demo content is labelled and loads only in the `dev` profile.
 - **Quality:** layered Spring Boot modules, Flyway migrations, Testcontainers-style integration tests, React Testing Library with MSW, GitHub Actions CI.
 
-## What works in Milestones 2 to 6
+## What works in Milestones 2 to 7
+- **Price hint for sellers:** the sell wizard shows the 25th to 75th percentile of asking prices of comparable ACTIVE listings (same model, manufacture year within 2) with the sample size, and a button to adopt the middle value. It returns nothing below 3 comparables, excludes the seller's own cars, rounds to ₹1,000, and states that it is not a valuation. Demo listings count only in dev and the response says so.
+- **Recommended for you:** home-page section for signed-in users, scored from their saved cars (body type, brand, fuel, price band). It explains what it used, and shows nothing when the user has no saved cars. No tracking and no model.
 - **Admin overview** (`/admin`): work waiting for review, users, listings, bookings, 14-day booking chart, and rental money (collected, refunded, net held, platform fees). Demo data is excluded and simulated money is flagged.
 - **Notifications:** in-app bell with unread count for booking requests, approvals, confirmations, cancellations, completed trips, listing decisions and reviews. Written in the same transaction as the change they describe.
 - **Reviews:** only the renter of a COMPLETED booking can review, once. The listing's average is kept up to date under the listing lock and shown on cards and car pages.

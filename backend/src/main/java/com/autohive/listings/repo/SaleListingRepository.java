@@ -29,6 +29,10 @@ public interface SaleListingRepository extends JpaRepository<SaleListing, UUID>,
             countQuery = "select count(l) from SaleListing l where l.status = :status")
     Page<SaleListing> findByStatus(ListingStatus status, Pageable pageable);
 
+    /** Candidate pool for recommendations: active cars not owned by the user, newest first. */
+    @Query("select l from SaleListing l join fetch l.vehicle v join fetch v.variant va join fetch va.model m join fetch m.brand "
+            + "where l.status = com.autohive.listings.domain.ListingStatus.ACTIVE and l.deletedAt is null and l.sellerId <> :userId order by l.publishedAt desc")
+    List<SaleListing> activeNotOwnedBy(UUID userId, Pageable pageable);
     long countBySellerIdAndStatus(UUID sellerId, ListingStatus status);
 
     @Query("select coalesce(sum(l.viewCount), 0) from SaleListing l where l.sellerId = :sellerId")

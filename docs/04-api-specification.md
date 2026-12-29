@@ -135,3 +135,6 @@ Webhook: `POST /payments/webhook/razorpay` (public, HMAC signature in `X-Razorpa
 
 ## Milestone 6 additions (implemented)
 Admin: `GET /admin/overview` (counts, money flagged `simulated`, 14-day booking series; excludes demo data).
+
+## Milestone 7 additions (implemented)
+Insights (auth): `GET /insights/price-hint?modelId=&year=` returns `available`, `comparables`, `low`, `median`, `high`, `basedOnDemoData`, `note`. `GET /insights/recommendations?limit=` returns `personalised`, `basedOn`, `items` (listing summaries).

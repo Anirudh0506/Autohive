@@ -52,4 +52,4 @@ Builds clean; tests green; no TODO placeholders in shipped paths; no secrets com
 
 
 ## Status (updated)
-M0 to M6 are implemented (M6 scope delivered: admin overview only; dealer verification, fraud flags and audit-log viewer are not built). M7 (AI, recommendations) and the production part of M8 (deployment, monitoring) are not started. See `07-deployment.md`.
+M0 to M6 are implemented (M6 scope delivered: admin overview only; dealer verification, fraud flags and audit-log viewer are not built). M7 delivered as transparent statistics, not ML: seller price hint and saved-car recommendations. The production part of M8 (deployment, monitoring) is not started. See `07-deployment.md`.
