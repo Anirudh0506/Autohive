@@ -1,5 +1,7 @@
 # AutoHive
 
+[![CI](https://github.com/Anirudh0506/Autohive/actions/workflows/ci.yml/badge.svg)](https://github.com/Anirudh0506/Autohive/actions/workflows/ci.yml)
+
 Automotive marketplace for India: buy pre-owned cars, sell your car, rent self-drive cars. One account for all three.
 
 **Status: Milestones 0 to 6 complete** (auth, buy, sell, rent, bookings, simulated payments, partner and admin tools,
@@ -122,7 +124,8 @@ profile refuses to start with a development JWT secret.
 ## Tests
 
 ```bash
-# Backend: unit + integration tests against a real PostgreSQL started by Testcontainers (needs Docker)
+# Backend: unit + integration tests against a real PostgreSQL started by Testcontainers (needs Docker).
+# GitHub Actions uses a PostgreSQL service container with TEST_DB_URL instead.
 cd backend && ./mvnw verify
 
 # Backend without Docker-in-Docker: point at an existing database
