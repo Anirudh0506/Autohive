@@ -126,13 +126,14 @@ export default function SellWizardPage() {
   const photoCount = listing?.images.length ?? 0
   const canSubmit = !!listing && photoCount >= 3
 
-  if (routeId && existing.isPending) return <PageSpinner label="Loading your draft" />
-  if (routeId && existing.isError) return <div className="mx-auto max-w-2xl px-4 py-16"><Alert kind="error">{errorMessage(existing.error)}</Alert></div>
-
+  // Hooks must run on every render, so this sits above the early returns below.
   const priceHint = useMemo(() => {
     const p = Number(review.askingPrice)
     return p >= 10_000 ? `${formatPrice(p)} (${formatRupees(p)})` : undefined
   }, [review.askingPrice])
+  if (routeId && existing.isPending) return <PageSpinner label="Loading your draft" />
+  if (routeId && existing.isError) return <div className="mx-auto max-w-2xl px-4 py-16"><Alert kind="error">{errorMessage(existing.error)}</Alert></div>
+
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
